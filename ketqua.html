@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>SỞ GIÁO DỤC VÀ ĐÀO TẠO - TRA CỨU KẾT QUẢ</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f1f4f8;
+margin:0;
+}
+
+.header{
+background:#003366;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+.container{
+width:500px;
+margin:50px auto;
+background:white;
+padding:30px;
+border-radius:8px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+background:#0066cc;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+table{
+margin-top:20px;
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+border:1px solid #ddd;
+padding:10px;
+}
+
+#loading{
+margin-top:20px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SỞ GIÁO DỤC VÀ ĐÀO TẠO  
+<br>
+TRA CỨU KẾT QUẢ HỌC SINH GIỎI CẤP THÀNH PHỐ
+</div>
+
+<div class="container">
+
+<input id="name" placeholder="Nhập họ tên">
+<input id="sbd" placeholder="Nhập số báo danh">
+
+<button onclick="check()">Tra cứu</button>
+
+<div id="loading"></div>
+
+<table id="table" style="display:none">
+<tr>
+<th>Họ tên</th>
+<th>Số báo danh</th>
+<th>Kết quả</th>
+</tr>
+
+<tr>
+<td id="rname"></td>
+<td id="rsbd"></td>
+<td id="rresult"></td>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function check(){
+
+let name=document.getElementById("name").value
+let sbd=document.getElementById("sbd").value
+
+if(name==""||sbd==""){
+alert("Vui lòng nhập thông tin")
+return
+}
+
+document.getElementById("loading").innerHTML="⏳ Đang truy vấn dữ liệu..."
+
+setTimeout(function(){
+
+document.getElementById("loading").innerHTML=""
+document.getElementById("table").style.display="table"
+
+document.getElementById("rname").innerHTML=name
+document.getElementById("rsbd").innerHTML=sbd
+document.getElementById("rresult").innerHTML="❌ Không đạt"
+
+},3000)
+
+setTimeout(function(){
+
+document.getElementById("rresult").innerHTML="🎉 GIẢI NHẤT"
+
+},6000)
+
+}
+
+</script>
+
+</body>
+</html>
